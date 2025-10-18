@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가보르 아이 - 타임 어택 3분</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 가보르 아이 (Gabor Eye)</h1>
+            <p class="subtitle">타임 어택 3분 - 패턴 찾기 게임</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-card">
+                <div class="label">남은 시간</div>
+                <div class="timer" id="timer">3:00</div>
+            </div>
+            <div class="info-card">
+                <div class="label">점수</div>
+                <div class="score" id="score">0</div>
+            </div>
+            <div class="info-card">
+                <div class="label">연속 성공</div>
+                <div class="combo" id="combo">0</div>
+            </div>
+            <div class="info-card">
+                <div class="label">찾은 개수</div>
+                <div class="found" id="found">0</div>
+            </div>
+        </div>
+
+        <div class="game-status">
+            <div class="status-message" id="statusMessage">시작 버튼을 눌러주세요!</div>
+        </div>
+
+        <div class="target-section" id="targetSection" style="display: none;">
+            <div class="target-label">🎯 찾아야 할 패턴</div>
+            <canvas id="targetCanvas" width="96" height="96"></canvas>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- 4x6 grid will be generated here -->
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">게임 시작</button>
+            <button id="resetBtn" class="btn btn-secondary" style="display: none;">다시 시작</button>
+        </div>
+
+        <div class="instructions">
+            <h3>게임 방법</h3>
+            <ol>
+                <li>🎯 위에 표시된 <strong>목표 패턴</strong>과 같은 패턴을 그리드에서 찾으세요</li>
+                <li>⏱️ 3분 안에 최대한 많은 패턴을 찾으세요</li>
+                <li>✨ 연속으로 맞추면 콤보 보너스를 받습니다</li>
+                <li>❌ 틀리면 콤보가 초기화됩니다</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="modal" id="gameOverModal" style="display: none;">
+        <div class="modal-content">
+            <h2>🎉 게임 종료!</h2>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <div class="stat-label">최종 점수</div>
+                    <div class="stat-value" id="finalScore">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">찾은 패턴</div>
+                    <div class="stat-value" id="finalFound">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">최고 콤보</div>
+                    <div class="stat-value" id="finalMaxCombo">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">정확도</div>
+                    <div class="stat-value" id="finalAccuracy">0%</div>
+                </div>
+            </div>
+            <button id="playAgainBtn" class="btn btn-primary">다시 도전하기</button>
+        </div>
+    </div>
+
+    <script src="gabor.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

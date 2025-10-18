@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가보르 패턴 연결 퍼즐</title>
+    <link rel="stylesheet" href="puzzle.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 가보르 패턴 연결 퍼즐</h1>
+            <p class="subtitle">같은 패턴끼리 선으로 연결하여 도형을 완성하세요!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-card">
+                <div class="label">찾을 도형</div>
+                <div class="shape-name" id="shapeName">오각형</div>
+            </div>
+            <div class="info-card">
+                <div class="label">목표 패턴</div>
+                <div class="target-preview">
+                    <canvas id="targetPreview" width="60" height="60"></canvas>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="label">연결된 점</div>
+                <div class="connected" id="connected">0 / 5</div>
+            </div>
+        </div>
+
+        <div class="game-status">
+            <div class="status-message" id="statusMessage">
+                같은 패턴 5개를 드래그로 연결하여 오각형을 만드세요!
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="lineCanvas" class="line-canvas"></canvas>
+            <div class="puzzle-grid" id="puzzleGrid">
+                <!-- 7x7 grid will be generated here -->
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="resetBtn" class="btn btn-secondary">다시 시작</button>
+            <button id="hintBtn" class="btn btn-hint">힌트 보기</button>
+            <button id="backBtn" class="btn btn-back">타임 어택으로 돌아가기</button>
+        </div>
+
+        <div class="instructions">
+            <h3>게임 방법</h3>
+            <ol>
+                <li>🎯 목표 패턴과 같은 패턴들을 그리드에서 찾으세요</li>
+                <li>🖱️ 첫 번째 패턴을 클릭한 후 드래그하여 다음 패턴으로 선을 그으세요</li>
+                <li>🔗 5개의 같은 패턴을 연결하여 오각형을 완성하세요</li>
+                <li>✅ 올바르게 연결하면 초록색, 틀리면 빨간색으로 표시됩니다</li>
+                <li>💡 막히면 '힌트 보기' 버튼을 눌러보세요!</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal" style="display: none;">
+        <div class="modal-content">
+            <h2>🎉 완성!</h2>
+            <p class="success-text">오각형을 성공적으로 완성했습니다!</p>
+            <div class="shape-display" id="completedShape"></div>
+            <button id="nextLevelBtn" class="btn btn-primary">다음 레벨</button>
+            <button id="backToMenuBtn" class="btn btn-secondary">메뉴로</button>
+        </div>
+    </div>
+
+    <script src="gabor.js"></script>
+    <script src="puzzle.js"></script>
+</body>
+</html>

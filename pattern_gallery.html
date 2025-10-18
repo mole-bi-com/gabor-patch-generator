@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가보르 패턴 갤러리 (8가지)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .pattern-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .pattern-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .pattern-number {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .pattern-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .pattern-code {
+            font-size: 0.85rem;
+            color: #666;
+            font-family: 'Courier New', monospace;
+            background: #f3f4f6;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .pattern-canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        canvas {
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .pattern-info {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .info-value {
+            color: #1f2937;
+        }
+
+        .legend {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .legend h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .legend-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .legend-item {
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .legend-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .legend-text {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 가보르 패턴 갤러리</h1>
+            <p class="subtitle">12가지 패턴 (4방향 × 3주파수)</p>
+        </header>
+
+        <div class="pattern-grid" id="patternGrid">
+            <!-- Patterns will be generated here -->
+        </div>
+
+        <div class="legend">
+            <h2>패턴 구성</h2>
+            <div class="legend-content">
+                <div class="legend-item">
+                    <div class="legend-title">방향 (4가지)</div>
+                    <div class="legend-text">
+                        • 0° (수평)<br>
+                        • 45° (대각선 \)<br>
+                        • 90° (수직)<br>
+                        • 135° (대각선 /)
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-title">주파수 (3가지)</div>
+                    <div class="legend-text">
+                        • 0.01 (가운데 1개 줄)<br>
+                        • 0.05 (굵은 줄, 기준)<br>
+                        • 0.075 (중간 줄)
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-title">색상</div>
+                    <div class="legend-text">
+                        • 배경: 흰색<br>
+                        • 줄무늬: 검은색<br>
+                        • 엔벨로프: 가우시안
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-title">특징</div>
+                    <div class="legend-text">
+                        • 부드러운 그라데이션<br>
+                        • std = 24 (넓은 범위)<br>
+                        • 96×96 픽셀
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game/gabor.js"></script>
+    <script>
+        // Pattern definitions
+        const patterns = [
+            // Frequency 0.01 (중앙 1개 줄)
+            { orient: 0, freq: 0.01, name: '가운데 수평선', description: '중앙에 검은 줄 1개' },
+            { orient: 45, freq: 0.01, name: '가운데 대각선 (\\)', description: '중앙에 검은 줄 1개' },
+            { orient: 90, freq: 0.01, name: '가운데 수직선', description: '중앙에 검은 줄 1개' },
+            { orient: 135, freq: 0.01, name: '가운데 대각선 (/)', description: '중앙에 검은 줄 1개' },
+            // Frequency 0.05 (기준)
+            { orient: 0, freq: 0.05, name: '굵은 수평선', description: '기준 패턴' },
+            { orient: 45, freq: 0.05, name: '굵은 대각선 (\\)', description: '우상향' },
+            { orient: 90, freq: 0.05, name: '굵은 수직선', description: '세로' },
+            { orient: 135, freq: 0.05, name: '굵은 대각선 (/)', description: '우하향' },
+            // Frequency 0.075
+            { orient: 0, freq: 0.075, name: '중간 수평선', description: '중간 굵기 가로' },
+            { orient: 45, freq: 0.075, name: '중간 대각선 (\\)', description: '중간 굵기 우상향' },
+            { orient: 90, freq: 0.075, name: '중간 수직선', description: '중간 굵기 세로' },
+            { orient: 135, freq: 0.075, name: '중간 대각선 (/)', description: '중간 굵기 우하향' }
+        ];
+
+        // Generate all patterns
+        const gridEl = document.getElementById('patternGrid');
+
+        patterns.forEach((config, index) => {
+            // Create pattern
+            const patch = new GaborPatch(config.orient, config.freq, 96, 24);
+
+            // Create card
+            const card = document.createElement('div');
+            card.className = 'pattern-card';
+
+            // Pattern header
+            const header = document.createElement('div');
+            header.className = 'pattern-header';
+            header.innerHTML = `
+                <div class="pattern-number">패턴 #${index + 1}</div>
+                <div class="pattern-name">${config.name}</div>
+                <div class="pattern-code">o${config.orient}_f${config.freq.toFixed(3)}</div>
+            `;
+
+            // Canvas wrapper
+            const canvasWrapper = document.createElement('div');
+            canvasWrapper.className = 'pattern-canvas-wrapper';
+            const canvas = document.createElement('canvas');
+            canvas.width = 96;
+            canvas.height = 96;
+            patch.render(canvas);
+            canvasWrapper.appendChild(canvas);
+
+            // Pattern info
+            const info = document.createElement('div');
+            info.className = 'pattern-info';
+            info.innerHTML = `
+                <div class="info-row">
+                    <span class="info-label">방향:</span>
+                    <span class="info-value">${config.orient}°</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">주파수:</span>
+                    <span class="info-value">${config.freq}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">설명:</span>
+                    <span class="info-value">${config.description}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">96px 내 줄수:</span>
+                    <span class="info-value">~${Math.round(96 * config.freq)}개</span>
+                </div>
+            `;
+
+            // Assemble card
+            card.appendChild(header);
+            card.appendChild(canvasWrapper);
+            card.appendChild(info);
+
+            // Add to grid
+            gridEl.appendChild(card);
+        });
+    </script>
+</body>
+</html>
